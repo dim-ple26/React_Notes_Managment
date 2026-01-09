@@ -1,4 +1,10 @@
-const EmptyState = () => (
-  <p>No notes available. Add your first note.</p> // Friendly message [cite: 164]
-);
+const EmptyState = () => {
+  return (
+    <h3 style={{ textAlign: "center", opacity: 0.8 }}>
+      No notes yet 😴<br />
+      Start writing something!
+    </h3>
+  );
+};
+
 export default EmptyState;

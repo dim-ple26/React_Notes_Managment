@@ -1,47 +1,46 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-const NoteForm = ({ onAdd }) => {
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [error, setError] = useState('');
+const NoteForm = ({ addNote }) => {
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
 
-  const handleSubmit = (e) => {
+  const submitHandler = (e) => {
     e.preventDefault();
-    if (!title.trim()) {
-      setError('Error: Title cannot be empty.'); // Inline error message [cite: 174]
-      return;
-    }
-    onAdd({ title, description });
-    setTitle(''); // Form clear on success [cite: 186]
-    setDescription('');
-    setError('');
-  };
 
-  const handleTitleChange = (e) => {
-    setTitle(e.target.value);
-    if (e.target.value.trim()) setError(''); // Error disappears when valid [cite: 179]
+    if (!title.trim() || !content.trim()) return;
+
+    addNote({
+      id: Date.now(),
+      title,
+      content,
+    });
+
+    setTitle("");
+    setContent("");
   };
 
   return (
-    <form onSubmit={handleSubmit} className="note-form">
-      <div>
+    <div className="card">
+      <h2>Create a Note 📝</h2>
+
+      <form onSubmit={submitHandler}>
         <input
           type="text"
-          placeholder="Title (Required)"
+          placeholder="Enter note title…"
           value={title}
-          onChange={handleTitleChange}
+          onChange={(e) => setTitle(e.target.value)}
         />
-        {error && <p style={{ color: 'red' }}>{error}</p>} {/* Inline error [cite: 165] */}
-      </div>
-      <textarea
-        placeholder="Description (Optional)"
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-      />
-      <button type="submit" disabled={!title.trim()}> {/* Disabled if empty  */}
-        Submit
-      </button>
-    </form>
+
+        <textarea
+          rows="4"
+          placeholder="Write something interesting…"
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+        />
+
+        <button className="primary" type="submit">Add Note</button>
+      </form>
+    </div>
   );
 };
 

@@ -1,18 +1,93 @@
-# React + Vite
+# 📝 React Notes Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Project Overview
+This is a React-based Notes Application that allows users to create and manage notes.  
+Users can:
+- Add new notes
+- View all saved notes
+- Delete notes
+- See empty state when no notes exist
+- See loading screen on startup
 
-Currently, two official plugins are available:
+This mini project demonstrates important React concepts such as **components, props, state management, hooks, list rendering, and conditional rendering.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🏗️ Folder Structure
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+src  
+└── components  
+│   ├── NoteForm.jsx  
+│   ├── NoteList.jsx  
+│   ├── NoteItem.jsx  
+│   ├── Loader.jsx  
+│   └── EmptyState.jsx  
+└── App.jsx  
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+## ⚙️ Technologies Used
+- React JS
+- JavaScript (ES6)
+- HTML5
+- CSS3
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🔥 Features Implemented
+✔ Create Note  
+✔ Display Notes List  
+✔ Delete Note  
+✔ Loading State  
+✔ Empty State  
+✔ Component-Based Architecture  
+✔ Props & State  
+✔ Hooks (useState, useEffect)  
+
+---
+
+## ▶️ Steps to Run the Project
+
+### 1️⃣ Clone the Repository
+
+### 2️⃣ Move into project folder
+
+### 3️⃣ Install dependencies
+
+### 4️⃣ Start development server
+
+---
+
+## 🧩 Components Description
+
+### 1️⃣ NoteForm.jsx
+Used to create new notes using a form and controlled components.
+
+### 2️⃣ NoteList.jsx
+Renders the list of notes using map().
+
+### 3️⃣ NoteItem.jsx
+Displays a single note with delete functionality.
+
+### 4️⃣ Loader.jsx
+Shows loading screen during initial render.
+
+### 5️⃣ EmptyState.jsx
+Displayed when no notes are available.
+
+---
+
+## 🎯 Learning Outcomes
+- Understanding React component structure  
+- Handling user input through forms  
+- Using useState and useEffect hooks  
+- List rendering and key props  
+- Conditional rendering  
+- Reusable UI components  
+
+---
+
+## 👨‍💻 Developed By
+Dimple Gurbani  
+
+

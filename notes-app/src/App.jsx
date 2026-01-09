@@ -1,43 +1,32 @@
-import { useState, useEffect } from 'react';
-import NoteForm from './components/NoteForm';
-import NoteList from './components/NoteList';
-import Loader from './components/Loader';
-import EmptyState from './components/EmptyState';
+import { useState, useEffect } from "react";
+import NoteForm from "./components/NoteForm";
+import NoteList from "./components/NoteList";
+import Loader from "./components/Loader";
 
 function App() {
-  const [notes, setNotes] = useState([]); // Notes store karne ke liye [cite: 149]
-  const [loading, setLoading] = useState(true); // Loading state [cite: 161]
+  const [notes, setNotes] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Simulation: 1.5 seconds baad loader band hoga [cite: 161]
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-    return () => clearTimeout(timer);
+    setTimeout(() => setLoading(false), 800);
   }, []);
 
-  // Nayi note add karne ka function [cite: 150]
-  const addNote = (newNote) => {
-    setNotes([...notes, { ...newNote, id: Date.now() }]);
+  const addNote = (note) => {
+    setNotes([note, ...notes]);
   };
 
-  // Note delete karne ka function [cite: 199]
   const deleteNote = (id) => {
-    setNotes(notes.filter(note => note.id !== id));
+    setNotes(notes.filter((n) => n.id !== id));
   };
+
+  if (loading) return <Loader />;
 
   return (
-    <div className="app-container">
-      <h1>My Notes</h1>
-      <NoteForm onAdd={addNote} />
-      
-      {loading ? (
-        <Loader /> // Loading ke waqt list nahi dikhegi [cite: 162]
-      ) : notes.length === 0 ? (
-        <EmptyState /> // Jab notes khali hon [cite: 163]
-      ) : (
-        <NoteList notes={notes} onDelete={deleteNote} />
-      )}
+    <div className="container">
+      <h1>✨ Notes App</h1>
+
+      <NoteForm addNote={addNote} />
+      <NoteList notes={notes} deleteNote={deleteNote} />
     </div>
   );
 }

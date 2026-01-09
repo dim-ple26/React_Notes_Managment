@@ -1,10 +1,14 @@
-const NoteItem = ({ note, onDelete }) => {
+const NoteItem = ({ note, deleteNote }) => {
   return (
-    <div className="note-item">
-      <h3>Title: {note.title}</h3> {/* Display Title [cite: 191] */}
-      <p>Description: {note.description}</p> {/* Display Description [cite: 191] */}
-      <button onClick={() => onDelete(note.id)}>Delete</button> {/* Delete Trigger [cite: 195] */}
+    <div className="card" style={{ marginTop: "10px" }}>
+      <h3>{note.title}</h3>
+      <p>{note.content}</p>
+
+      <button className="danger" onClick={() => deleteNote(note.id)}>
+        Delete
+      </button>
     </div>
   );
 };
+
 export default NoteItem;
