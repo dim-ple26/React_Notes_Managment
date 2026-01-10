@@ -3,11 +3,15 @@ import { useState } from "react";
 const NoteForm = ({ addNote }) => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [error, setError] = useState("");
 
-  const submitHandler = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!title.trim() || !content.trim()) return;
+    if (!title.trim()) {
+      setError("Title cannot be empty.");
+      return;
+    }
 
     addNote({
       id: Date.now(),
@@ -15,30 +19,54 @@ const NoteForm = ({ addNote }) => {
       content,
     });
 
+    // clear form after success
     setTitle("");
     setContent("");
+    setError("");
+  };
+
+  const handleTitleChange = (e) => {
+    setTitle(e.target.value);
+
+    // remove error automatically
+    if (e.target.value.trim()) {
+      setError("");
+    }
   };
 
   return (
     <div className="card">
       <h2>Create a Note 📝</h2>
 
-      <form onSubmit={submitHandler}>
+      <form onSubmit={handleSubmit}>
         <input
           type="text"
-          placeholder="Enter note title…"
+          placeholder="Title (required)"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={handleTitleChange}
         />
+
+        {error && (
+          <p style={{ color: "red", marginTop: "-5px" }}>
+            {error}
+          </p>
+        )}
 
         <textarea
           rows="4"
-          placeholder="Write something interesting…"
+          placeholder="Description (optional)"
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
 
-        <button className="primary" type="submit">Add Note</button>
+        <button
+          type="submit"
+          className="primary"
+          disabled={!title.trim()}
+          style={{ opacity: !title.trim() ? 0.6 : 1 }}
+        >
+          Submit
+        </button>
       </form>
     </div>
   );
